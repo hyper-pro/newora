@@ -1,31 +1,31 @@
 # NEWORA FASHION - Official Website
 
-> **High-converting, ultra-fast, mobile-first website for "Newora Fashion"**  
-> Specially crafted for social media apparel sellers with direct-to-doorstep courier delivery and premium fabric focus. Ready for 100% free hosting on **GitHub Pages**.
+> **High-converting, ultra-fast, mobile-first website for "Newora Collection"**  
+> Specially crafted for social-media-based apparel commerce with instant WhatsApp ordering and express islandwide courier delivery (*Redi Gedaratama Delivery*). Ready for 100% free hosting on **GitHub Pages**.
 
 ---
 
 ## 🌟 Key Features Built-In
 
-1. **Prominent Branding**:
-   - Giant luxury editorial masthead displaying **NEWORA** right at the top as requested.
-2. **Speed Courier & Doorstep Delivery Spotlight**:
-   - Highlighted *"Redi Gedattama Courier Karanawa"* (Direct Doorstep Delivery) and 24-48h Speed Courier across all banners, product cards, process steps, and FAQs.
-3. **100% Premium Fabric & Quality Material Focus**:
-   - Dedicated Quality Guarantee section highlighting handpicked linen, combed cotton, and durable stitch finishes.
-4. **Tasteful Fashion Positioning**:
-   - Sophisticated apparel presentation (chic casuals, linen maxi, tailored sets, evening wraps) with broad aesthetic appeal without overly restrictive labeling.
-5. **Direct Social Media / WhatsApp Commerce**:
-   - Instant 1-click WhatsApp order buttons on every single product card with auto-filled message templates (including product code, title, and price).
-   - Floating WhatsApp contact pill for immediate live inquiries.
-6. **Ultra-Fast & Zero-Bloat Performance**:
-   - Pure Semantic HTML5, CSS3, and Vanilla JavaScript.
-   - **No heavy animation libraries, no jQuery, no framework lag** — loads in milliseconds.
-7. **Ultimate SEO for `"newora fashion"`**:
-   - Semantic heading hierarchy (`H1`, `H2`, `H3`).
-   - Rich Meta Tags, OpenGraph & Twitter Card tags.
-   - **Full Schema.org JSON-LD Structured Data** (`ClothingStore`, `WebSite`, `Product`, and `FAQPage` rich snippets).
-   - Built-in `robots.txt` and `sitemap.xml`.
+1. **Prominent Luxury Masthead**:
+   - Giant editorial title displaying **NEWORA** prominently right at the very top.
+2. **Speed Courier & Home Delivery Spotlight**:
+   - Express 24–48h islandwide courier delivery directly to the customer's home with Cash on Delivery (COD) and real-time courier tracking.
+3. **100% Premium Fabric & Material Guarantee**:
+   - Dedicated Quality Guarantee section highlighting handpicked linen, combed cotton, and durable stitch inspections.
+4. **Curated Signature Collections Showcase**:
+   - Highlights Newora's signature style pillars (Breathable Linen, Modern Coordinates, Flowing Crepes & Flares, Smart Casual).
+5. **Standard Sri Lankan Size Guide**:
+   - Complete UK & Sri Lankan sizing reference table (S, M, L, XL, XXL) with bust, waist, hips, and fit-confidence tips.
+6. **Direct Social Media & WhatsApp Commerce**:
+   - 1-Click WhatsApp order buttons linking to hotline **0722434555** with pre-filled short inquiry message: `can I get more informations about this!`.
+   - Direct connection to official Facebook Page (`https://www.facebook.com/profile.php?id=61596531761510`) and Instagram.
+   - Floating WhatsApp button for immediate mobile ordering.
+7. **Ultra-Fast Performance**:
+   - Pure Semantic HTML5, CSS3, and Vanilla JavaScript. Zero heavy animations, zero bloated frameworks — loads in milliseconds.
+8. **Ultimate SEO for "Newora Collection"**:
+   - Full Schema.org JSON-LD Structured Data (`ClothingStore`, `WebSite`, `FAQPage` rich snippets).
+   - Complete Open Graph, Twitter Cards, `robots.txt`, and `sitemap.xml` configured for instant Google search indexing.
 
 ---
 
@@ -34,16 +34,16 @@
 ```text
 Newora/
 │
-├── index.html          # Main HTML structure with all SEO & Schema.org JSON-LD
+├── index.html          # Main HTML structure with complete SEO & schema
 ├── robots.txt          # Google & Bing crawler instructions
 ├── sitemap.xml         # XML Sitemap for Google Search Console
-├── README.md           # Documentation & GitHub Pages setup guide
+├── README.md           # Documentation & setup guide
 │
 ├── css/
 │   └── style.css       # Clean, modern, responsive CSS styling
 │
 └── js/
-    └── app.js          # Interactive filters, search, modal & WhatsApp generator
+    └── app.js          # Fast JS logic for WA hotline, mobile menu & FAQ
 ```
 
 ---
@@ -62,7 +62,7 @@ In your terminal / PowerShell in this folder (`d:\Documents\Newora`), run:
 ```bash
 git init
 git add .
-git commit -m "Initial commit for Newora Fashion website"
+git commit -m "Complete Newora Collection website"
 git branch -M main
 git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPOSITORY_NAME>.git
 git push -u origin main
@@ -85,30 +85,25 @@ git push -u origin main
 
 ## ⚙️ How to Customize Your Contact Details
 
-### 1. Update Your WhatsApp Number & Social Links
-Open [js/app.js](file:///d:/Documents/Newora/js/app.js#L11-L18):
+### Update Your WhatsApp Hotline
+Open [js/app.js](file:///d:/Documents/Newora/js/app.js):
 ```javascript
 const NEWORA_CONFIG = {
   brandName: "Newora",
-  brandFullName: "Newora Fashion",
-  // Enter your WhatsApp number in international format WITHOUT + or spaces:
-  // e.g. for Sri Lanka: 94771234567
-  whatsappNumber: "94770000000",
-  instagramHandle: "neworafashion",
-  facebookPage: "neworafashion.lk"
+  brandFullName: "Newora Collection",
+  facebookPageUrl: "https://www.facebook.com/profile.php?id=61596531761510",
+  facebookPageId: "61596531761510",
+  messengerUrl: "https://m.me/61596531761510",
+  whatsappNumber: "94722434555", // WhatsApp hotline (0722434555)
+  whatsappDisplay: "0722434555",
+  whatsappMessage: "can I get more informations about this!",
+  instagramHandle: "neworafashion"
 };
 ```
 
-### 2. Update GitHub Username in SEO Links
-In [index.html](file:///d:/Documents/Newora/index.html) and [sitemap.xml](file:///d:/Documents/Newora/sitemap.xml), replace `yourusername` with your real GitHub username:
-- `https://yourusername.github.io/newora/` ➡️ `https://<YOUR_USERNAME>.github.io/<REPO_NAME>/`
-
-### 3. Add or Edit Clothes / Products
-Open [js/app.js](file:///d:/Documents/Newora/js/app.js#L23-L115) and update the `products` list. You can change titles, prices in Sri Lankan Rupees (`Rs.`), fabric descriptions, and image links.
-
 ---
 
-## 🔍 How to Rank #1 on Google for `"newora fashion"`
+## 🔍 How to Rank #1 on Google for "newora collection"
 
 1. **Submit to Google Search Console**:
    - Go to [Google Search Console](https://search.google.com/search-console).
@@ -116,9 +111,7 @@ Open [js/app.js](file:///d:/Documents/Newora/js/app.js#L23-L115) and update the 
    - Go to **Sitemaps** on the left menu and submit: `sitemap.xml`.
    - Click **URL Inspection** -> Enter your URL -> Click **Request Indexing**.
 
-2. **Add Your Website Link to Social Media**:
-   - Place your website URL in your **Instagram Bio**, **Facebook Page "About" & "Website" section**, and **TikTok Bio**.
-   - Backlinks from your social media pages are the fastest way Google discovers and ranks `"newora fashion"`.
-
-3. **Google Business Profile (Optional but powerful)**:
-   - Create a Google Business Profile for *"Newora Fashion"*, linking to this site. Within 1-2 weeks, anyone searching *"newora fashion"* will see your site and profile at the very top of Google.
+2. **Add Your Website Link to Your Facebook Page**:
+   - Go to your Facebook Page: `https://www.facebook.com/profile.php?id=61596531761510`
+   - In the **About / Website** section, add your GitHub Pages website link.
+   - This backlink gives your website immediate authority on Google.
