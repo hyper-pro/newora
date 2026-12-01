@@ -107,7 +107,125 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 5. SMOOTH SCROLL SPY FOR NAVIGATION
+  // 5. INTERACTIVE FROCKS MEASUREMENTS CHART & LIGHTBOX
+  // =========================================================================
+  const sizePills = document.querySelectorAll('.size-pill');
+  const unitButtons = document.querySelectorAll('.unit-btn');
+  const measurementRows = document.querySelectorAll('#measurementTable tbody tr');
+
+  const activeSizeHeading = document.getElementById('activeSizeHeading');
+  const activeUnitBadge = document.getElementById('activeUnitBadge');
+  const valEls = [
+    document.getElementById('valShoulder'),
+    document.getElementById('valBust'),
+    document.getElementById('valWaist'),
+    document.getElementById('valHip'),
+    document.getElementById('valKnee'),
+    document.getElementById('valAnchor')
+  ];
+
+  let currentSize = 'M';
+  let currentUnit = 'in';
+
+  function formatMeasurement(inchesValue, unit, includeSuffix) {
+    if (unit === 'cm') {
+      const cm = (inchesValue * 2.54).toFixed(1).replace(/\.0$/, '');
+      return includeSuffix ? `${cm} cm` : cm;
+    }
+    const whole = Math.floor(inchesValue);
+    const hasHalf = Math.abs(inchesValue - whole - 0.5) < 0.01;
+    const text = hasHalf ? `${whole} ½` : `${whole}`;
+    return includeSuffix ? `${text}″` : text;
+  }
+
+  function renderMeasurements() {
+    sizePills.forEach(pill => {
+      const isSelected = pill.dataset.size === currentSize;
+      pill.classList.toggle('active', isSelected);
+      pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+
+    unitButtons.forEach(btn => {
+      const isSelected = btn.dataset.unit === currentUnit;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+
+    if (activeUnitBadge) {
+      activeUnitBadge.textContent = currentUnit === 'cm' ? 'Measurements in CM' : 'Measurements in Inches';
+    }
+
+    measurementRows.forEach(row => {
+      const isSelected = row.dataset.size === currentSize;
+      row.classList.toggle('is-selected', isSelected);
+
+      const cells = row.querySelectorAll('td[data-in]');
+      cells.forEach((cell, idx) => {
+        const inches = parseFloat(cell.dataset.in);
+        cell.textContent = formatMeasurement(inches, currentUnit, false);
+        if (isSelected && valEls[idx]) {
+          valEls[idx].textContent = formatMeasurement(inches, currentUnit, true);
+        }
+      });
+    });
+
+    if (activeSizeHeading) {
+      activeSizeHeading.textContent = `Size ${currentSize}`;
+    }
+  }
+
+  if (measurementRows.length > 0) {
+    sizePills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        currentSize = pill.dataset.size;
+        renderMeasurements();
+      });
+    });
+
+    measurementRows.forEach(row => {
+      row.addEventListener('click', () => {
+        currentSize = row.dataset.size;
+        renderMeasurements();
+      });
+    });
+
+    unitButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentUnit = btn.dataset.unit;
+        renderMeasurements();
+      });
+    });
+
+    renderMeasurements();
+  }
+
+  // Visual Chart Zoom Lightbox
+  const chartLightbox = document.getElementById('chartLightbox');
+  const openChartZoom = document.getElementById('openChartZoom');
+  const chartPreviewImg = document.getElementById('chartPreviewImg');
+  const closeChartZoom = document.getElementById('closeChartZoom');
+  const chartLightboxBackdrop = document.getElementById('chartLightboxBackdrop');
+
+  function setLightboxOpen(isOpen) {
+    if (!chartLightbox) return;
+    chartLightbox.hidden = !isOpen;
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  if (chartLightbox) {
+    if (openChartZoom) openChartZoom.addEventListener('click', () => setLightboxOpen(true));
+    if (chartPreviewImg) chartPreviewImg.addEventListener('click', () => setLightboxOpen(true));
+    if (closeChartZoom) closeChartZoom.addEventListener('click', () => setLightboxOpen(false));
+    if (chartLightboxBackdrop) chartLightboxBackdrop.addEventListener('click', () => setLightboxOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !chartLightbox.hidden) {
+        setLightboxOpen(false);
+      }
+    });
+  }
+
+  // =========================================================================
+  // 6. SMOOTH SCROLL SPY FOR NAVIGATION
   // =========================================================================
   const sections = document.querySelectorAll('section[id]');
   window.addEventListener('scroll', () => {
