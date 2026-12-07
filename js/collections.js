@@ -32,6 +32,7 @@
   const modalDressCode = document.getElementById("modalDressCode");
   const modalLimitedBadge = document.getElementById("modalLimitedBadge");
   const modalTitle = document.getElementById("modalTitle");
+  const modalPriceBlock = document.getElementById("modalPriceBlock");
   const modalTags = document.getElementById("modalTags");
   const modalBio = document.getElementById("modalBio");
   const modalWhatsAppBtn = document.getElementById("modalWhatsAppBtn");
@@ -85,6 +86,37 @@
     if (typeof ts.toMillis === "function") return ts.toMillis();
     if (typeof ts.seconds === "number") return ts.seconds * 1000;
     return 0;
+  }
+
+  function formatLkr(amount) {
+    const n = Math.round(Number(amount) || 0);
+    return `LKR ${n.toLocaleString("en-US")}`;
+  }
+
+  function parseNumeric(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    if (typeof val === "string") {
+      const cleaned = val.replace(/[^0-9.]/g, "");
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+    return 0;
+  }
+
+  function getItemPricing(item) {
+    const price = Math.round(parseNumeric(item.price));
+    const discountPercent =
+      price > 0 ? Math.min(99, Math.max(0, Math.round(parseNumeric(item.discountPercent)))) : 0;
+    const rawFinal = Math.round(parseNumeric(item.finalPrice));
+    const finalPrice =
+      price > 0
+        ? rawFinal > 0
+          ? rawFinal
+          : discountPercent > 0
+            ? Math.round(price * (1 - discountPercent / 100))
+            : price
+        : 0;
+    return { price, discountPercent, finalPrice };
   }
 
   function renderFilters() {
@@ -226,7 +258,7 @@
           currentSlide = (currentSlide + 1) % slideEls.length;
           slideEls[currentSlide].classList.add("is-active");
           dotEls[currentSlide].classList.add("is-active");
-        }, 4500);
+        }, 3800);
         slideTimers.push(timerId);
       }
     }
@@ -236,6 +268,14 @@
       limited.className = "collection-limited-pill";
       limited.textContent = "Limited Edition";
       media.appendChild(limited);
+    }
+
+    const { price, discountPercent, finalPrice } = getItemPricing(item);
+    if (price > 0 && discountPercent > 0) {
+      const discBadge = document.createElement("span");
+      discBadge.className = "collection-discount-pill";
+      discBadge.textContent = `${discountPercent}% OFF`;
+      media.appendChild(discBadge);
     }
 
     const body = document.createElement("div");
@@ -262,6 +302,25 @@
 
     body.appendChild(metaTop);
     body.appendChild(title);
+
+    if (price > 0) {
+      const priceRow = document.createElement("div");
+      priceRow.className = "collection-price-row";
+
+      const finalEl = document.createElement("span");
+      finalEl.className = "collection-price-final";
+      finalEl.textContent = formatLkr(finalPrice);
+      priceRow.appendChild(finalEl);
+
+      if (discountPercent > 0) {
+        const oldEl = document.createElement("span");
+        oldEl.className = "collection-price-old";
+        oldEl.textContent = formatLkr(price);
+        priceRow.appendChild(oldEl);
+      }
+
+      body.appendChild(priceRow);
+    }
 
     // Simple mode stops here (clean photo + limited badge + dress code + title)
     if (!isSimpleMode) {
@@ -296,7 +355,8 @@
         openModal(item);
       });
 
-      const waMsg = `can I get more informations about this! (${item.dressCode ? `Code: ${item.dressCode} - ` : ""}${item.title || "Newora Collection"})`;
+      const priceSuffix = price > 0 ? ` - ${formatLkr(finalPrice)}` : "";
+      const waMsg = `can I get more informations about this! (${item.dressCode ? `Code: ${item.dressCode} - ` : ""}${item.title || "Newora Collection"}${priceSuffix})`;
       const waLink = document.createElement("a");
       waLink.className = "card-btn-wa";
       waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
@@ -416,6 +476,25 @@
     modalTitle.textContent = item.title || "Newora Piece";
     modalBio.textContent = item.bio || "Handcrafted small-batch apparel from Newora Collection.";
 
+    const { price, discountPercent, finalPrice } = getItemPricing(item);
+    if (modalPriceBlock) {
+      if (price > 0) {
+        modalPriceBlock.hidden = false;
+        if (discountPercent > 0) {
+          modalPriceBlock.innerHTML = `
+            <span class="modal-price-final">${formatLkr(finalPrice)}</span>
+            <span class="modal-price-old">${formatLkr(price)}</span>
+            <span class="modal-price-save">Save ${discountPercent}%</span>
+          `;
+        } else {
+          modalPriceBlock.innerHTML = `<span class="modal-price-final">${formatLkr(price)}</span>`;
+        }
+      } else {
+        modalPriceBlock.hidden = true;
+        modalPriceBlock.innerHTML = "";
+      }
+    }
+
     modalTags.innerHTML = "";
     if (Array.isArray(item.tags) && item.tags.length > 0) {
       item.tags.forEach(t => {
@@ -453,7 +532,8 @@
 
     updateModalPhoto();
 
-    const waMessage = `can I get more informations about this! (${item.dressCode ? `Code: ${item.dressCode} - ` : ""}${item.title || "Newora Collection"})`;
+    const priceSuffix = price > 0 ? ` - ${formatLkr(finalPrice)}` : "";
+    const waMessage = `can I get more informations about this! (${item.dressCode ? `Code: ${item.dressCode} - ` : ""}${item.title || "Newora Collection"}${priceSuffix})`;
     modalWhatsAppBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
 
     modal.hidden = false;

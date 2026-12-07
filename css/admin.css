@@ -501,6 +501,40 @@ button {
   color: var(--text-muted);
 }
 
+.price-preview-bar {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: var(--navy-50);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price-preview-bar[hidden] {
+  display: none;
+}
+
+.price-preview-old {
+  text-decoration: line-through;
+  color: var(--text-light);
+  margin-right: 6px;
+}
+
+.price-preview-badge {
+  background-color: var(--navy-800);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
 /* Upload Dropzone */
 .upload-dropzone {
   border: 1.5px dashed var(--border-strong);

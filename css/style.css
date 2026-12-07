@@ -1768,7 +1768,7 @@ ul {
   outline-offset: 2px;
 }
 
-/* Slow-motion slideshow container */
+/* Clean, simple crossfade slideshow */
 .collection-media {
   position: relative;
   width: 100%;
@@ -1784,19 +1784,13 @@ ul {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1);
-  transition: opacity 1.4s ease-in-out, transform 6s ease-out;
-  will-change: opacity, transform;
+  transition: opacity 0.6s ease;
+  will-change: opacity;
 }
 
 .collection-slide.is-active {
   opacity: 1;
-  transform: scale(1.06);
   z-index: 1;
-}
-
-.collection-card:hover .collection-slide.is-active {
-  transform: scale(1.08);
 }
 
 .collection-limited-pill {
@@ -2801,4 +2795,100 @@ ul {
   .collections-cta-btn {
     width: 100%;
   }
+}
+
+/* ===================================================================
+   Collection Price & Discount Display (Dark Blue & White)
+   =================================================================== */
+.collection-discount-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 3;
+  background-color: #ffffff;
+  color: #0d1f3c;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 31, 60, 0.16);
+  box-shadow: 0 4px 12px rgba(13, 31, 60, 0.22);
+}
+
+.simple-grid .collection-discount-pill {
+  bottom: 8px;
+  left: 8px;
+  font-size: 0.625rem;
+  padding: 3px 8px;
+}
+
+.collection-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.collection-price-final {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0d1f3c;
+  letter-spacing: -0.01em;
+}
+
+.collection-price-old {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #7c8ba1;
+  text-decoration: line-through;
+}
+
+.simple-grid .collection-price-row {
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+.simple-grid .collection-price-final {
+  font-size: 0.92rem;
+}
+
+/* Modal Price Block */
+.modal-price-block[hidden] {
+  display: none;
+}
+
+.modal-price-block {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-price-final {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0d1f3c;
+}
+
+.modal-price-old {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #7c8ba1;
+  text-decoration: line-through;
+}
+
+.modal-price-save {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: #132a4a;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
 }

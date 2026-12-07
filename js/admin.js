@@ -25,6 +25,9 @@
   const photoPreviewGrid = document.getElementById("photoPreviewGrid");
   const dressCodeInput = document.getElementById("dressCodeInput");
   const titleInput = document.getElementById("titleInput");
+  const priceInput = document.getElementById("priceInput");
+  const discountInput = document.getElementById("discountInput");
+  const pricePreviewBar = document.getElementById("pricePreviewBar");
   const bioInput = document.getElementById("bioInput");
   const limitedEditionToggle = document.getElementById("limitedEditionToggle");
   const tagInput = document.getElementById("tagInput");
@@ -423,6 +426,46 @@
     btn.addEventListener("click", () => addTag(btn.dataset.tag));
   });
 
+  function formatLkr(amount) {
+    const n = Math.round(Number(amount) || 0);
+    return `LKR ${n.toLocaleString("en-US")}`;
+  }
+
+  function computePricing() {
+    const rawPrice = parseFloat(priceInput?.value || "0");
+    const price = Number.isFinite(rawPrice) && rawPrice > 0 ? Math.round(rawPrice) : 0;
+    const rawDisc = parseFloat(discountInput?.value || "0");
+    const discountPercent =
+      price > 0 && Number.isFinite(rawDisc) && rawDisc > 0
+        ? Math.min(99, Math.round(rawDisc))
+        : 0;
+    const finalPrice = discountPercent > 0 ? Math.round(price * (1 - discountPercent / 100)) : price;
+    return { price, discountPercent, finalPrice };
+  }
+
+  function updatePricePreview() {
+    if (!pricePreviewBar) return;
+    const { price, discountPercent, finalPrice } = computePricing();
+    if (price <= 0) {
+      pricePreviewBar.hidden = true;
+      pricePreviewBar.innerHTML = "";
+      return;
+    }
+
+    pricePreviewBar.hidden = false;
+    if (discountPercent > 0) {
+      pricePreviewBar.innerHTML = `
+        <span>Website Price: <span class="price-preview-old">${formatLkr(price)}</span><strong>${formatLkr(finalPrice)}</strong></span>
+        <span class="price-preview-badge">${discountPercent}% OFF</span>
+      `;
+    } else {
+      pricePreviewBar.innerHTML = `<span>Website Price: <strong>${formatLkr(price)}</strong></span>`;
+    }
+  }
+
+  priceInput?.addEventListener("input", updatePricePreview);
+  discountInput?.addEventListener("input", updatePricePreview);
+
   function resetAddForm() {
     addCollectionForm?.reset();
     selectedPhotos.forEach(p => URL.revokeObjectURL(p.previewUrl));
@@ -430,6 +473,7 @@
     selectedTags = [];
     renderPhotoPreviews();
     renderTags();
+    updatePricePreview();
     if (publishProgress) publishProgress.hidden = true;
   }
 
@@ -520,6 +564,7 @@
     const title = titleInput.value.trim();
     const bio = bioInput.value.trim();
     const limitedEdition = limitedEditionToggle.checked;
+    const { price, discountPercent, finalPrice } = computePricing();
 
     if (selectedPhotos.length === 0) {
       showToast("Please upload at least one dress photo.", "error");
@@ -568,6 +613,9 @@
       await db.collection("collections").add({
         dressCode,
         title,
+        price,
+        discountPercent,
+        finalPrice,
         bio,
         limitedEdition,
         tags: [...selectedTags],
@@ -730,10 +778,19 @@
               ? item.imageUrls.length
               : 0;
           const tagsText = Array.isArray(item.tags) && item.tags.length > 0 ? ` • ${item.tags.join(", ")}` : "";
+          const itemPrice = Number(item.price) || 0;
+          const itemDisc = Number(item.discountPercent) || 0;
+          const itemFinal = Number(item.finalPrice) || (itemDisc > 0 ? Math.round(itemPrice * (1 - itemDisc / 100)) : itemPrice);
+          const priceText =
+            itemPrice > 0
+              ? itemDisc > 0
+                ? `${formatLkr(itemFinal)} (${itemDisc}% OFF) • `
+                : `${formatLkr(itemPrice)} • `
+              : "";
 
           const meta = document.createElement("div");
           meta.className = "admin-item-meta";
-          meta.textContent = `${photoCount} ${photoCount === 1 ? "photo" : "photos"}${tagsText}`;
+          meta.textContent = `${priceText}${photoCount} ${photoCount === 1 ? "photo" : "photos"}${tagsText}`;
 
           info.appendChild(top);
           info.appendChild(title);
