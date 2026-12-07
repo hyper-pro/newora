@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEWORA Admin | Manage Collections</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132a4a'/%3E%3Ctext x='50%25' y='68%25' font-family='serif' font-weight='bold' font-size='20' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">N</span>
+        <div class="brand-text">
+          <strong translate="no">NEWORA</strong>
+          <span>Storefront Admin</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <button type="button" class="sidebar-tab active" data-tab="manage-collections">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Manage Collections</span>
+        </button>
+
+        <button type="button" class="sidebar-tab" data-tab="github-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          <span>GitHub &amp; Token</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="./index.html" class="sidebar-store-link" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>View Live Website</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-btn" id="mobileSidebarBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbarTitle">Manage Collections</h1>
+            <p class="topbar-subtitle">Photos save to GitHub &bull; Product details sync with Firebase</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="gh-status-pill" id="ghStatusPill" title="Configure GitHub Token">
+            <span class="status-dot" id="ghStatusDot"></span>
+            <span id="ghStatusText">GitHub Not Configured</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- Toast / Alert Banner -->
+        <div class="admin-toast" id="adminToast" hidden role="status" aria-live="polite"></div>
+
+        <!-- ===============================================================
+             TAB 1: MANAGE COLLECTIONS
+             =============================================================== -->
+        <section class="tab-panel active" id="tab-manage-collections">
+          <!-- Storefront Visibility Toggle -->
+          <div class="panel-card visibility-card">
+            <div class="visibility-info">
+              <div class="card-heading-row">
+                <h2>Storefront Visibility</h2>
+                <span class="state-badge" id="visibilityBadge">Checking...</span>
+              </div>
+              <p>Enable or disable the <strong>Collections</strong> section and navigation tab on the main website.</p>
+            </div>
+            <label class="switch" aria-label="Enable Collections on website">
+              <input type="checkbox" id="collectionsVisibilityToggle" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="workspace-grid">
+            <!-- Add New Collection Form -->
+            <div class="panel-card">
+              <div class="card-header">
+                <h2>Add New Collection</h2>
+                <p>Upload one or more photos and enter the dress details below.</p>
+              </div>
+
+              <form id="addCollectionForm" class="admin-form" novalidate>
+                <!-- Photo Upload -->
+                <div class="form-group">
+                  <label class="form-label">Dress Photos <span class="required">*</span></label>
+                  <div class="upload-dropzone" id="uploadDropzone">
+                    <input type="file" id="photoInput" accept="image/*" multiple hidden>
+                    <div class="dropzone-content">
+                      <div class="dropzone-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                          <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                      </div>
+                      <p><strong>Click to upload</strong> or drag &amp; drop photos</p>
+                      <span>Multiple photos create a slow-motion slideshow on the storefront</span>
+                    </div>
+                  </div>
+                  <div class="photo-preview-grid" id="photoPreviewGrid" hidden></div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="dressCodeInput">Dress Code <span class="required">*</span></label>
+                    <input type="text" id="dressCodeInput" class="form-input" placeholder="e.g. NWR-104" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="titleInput">Title <span class="required">*</span></label>
+                    <input type="text" id="titleInput" class="form-input" placeholder="e.g. Midnight Navy Linen Midi" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bioInput">Bio / Description</label>
+                  <textarea id="bioInput" class="form-textarea" rows="4"
+                    placeholder="Describe the fabric, silhouette, fit, and occasion..."></textarea>
+                </div>
+
+                <!-- Limited Edition Toggle -->
+                <div class="form-toggle-box">
+                  <div>
+                    <strong>Limited Edition</strong>
+                    <p>Display a &ldquo;Limited Edition&rdquo; badge on this dress card and detail popup.</p>
+                  </div>
+                  <label class="switch" aria-label="Limited Edition">
+                    <input type="checkbox" id="limitedEditionToggle">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <!-- Special Tags -->
+                <div class="form-group">
+                  <label class="form-label" for="tagInput">Special Tags</label>
+                  <div class="tag-input-row">
+                    <input type="text" id="tagInput" class="form-input" placeholder="Type a tag (e.g. Pure Linen) &amp; press Add">
+                    <button type="button" class="btn-secondary" id="addTagBtn">Add</button>
+                  </div>
+                  <div class="quick-tags">
+                    <button type="button" class="quick-tag-btn" data-tag="Pure Linen">+ Pure Linen</button>
+                    <button type="button" class="quick-tag-btn" data-tag="New Arrival">+ New Arrival</button>
+                    <button type="button" class="quick-tag-btn" data-tag="Evening Wear">+ Evening Wear</button>
+                    <button type="button" class="quick-tag-btn" data-tag="Best Seller">+ Best Seller</button>
+                    <button type="button" class="quick-tag-btn" data-tag="Handmade">+ Handmade</button>
+                  </div>
+                  <div class="selected-tags-list" id="selectedTagsList" hidden></div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary" id="publishBtn">
+                    <span>Publish Collection</span>
+                  </button>
+                  <button type="button" class="btn-ghost" id="resetFormBtn">Clear Form</button>
+                </div>
+                <p class="publish-progress" id="publishProgress" hidden></p>
+              </form>
+            </div>
+
+            <!-- Right Column: Existing Collections & Repo Maintenance -->
+            <div class="right-stack">
+              <div class="panel-card">
+                <div class="card-header row-between">
+                  <div>
+                    <h2>Published Collections</h2>
+                    <p>Delete removes items from both Firebase &amp; GitHub.</p>
+                  </div>
+                  <span class="count-pill" id="collectionsCount">0 items</span>
+                </div>
+
+                <div class="collections-admin-list" id="collectionsAdminList">
+                  <p class="muted-empty">Loading collections...</p>
+                </div>
+              </div>
+
+              <!-- Clean GitHub History Card -->
+              <div class="panel-card maintenance-card">
+                <div class="card-header">
+                  <h2>GitHub Repository Maintenance</h2>
+                  <p>Squash all past commits into a single clean commit while keeping all current website files and photos intact.</p>
+                </div>
+                <button type="button" class="btn-danger-outline" id="cleanHistoryBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  <span>Clean GitHub History</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: GITHUB & TOKEN SETTINGS
+             =============================================================== -->
+        <section class="tab-panel" id="tab-github-settings" hidden>
+          <div class="panel-card settings-card">
+            <div class="card-header row-between wrap-gap">
+              <div>
+                <h2>GitHub Storage &amp; Token</h2>
+                <p>Enter your GitHub token once. It stays saved in this browser until you change or clear it.</p>
+              </div>
+              <a href="https://github.com/settings/tokens/new?scopes=repo&description=Newora+Collection+Admin"
+                target="_blank" rel="noopener noreferrer" class="btn-get-token">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                </svg>
+                <span>Get Token</span>
+              </a>
+            </div>
+
+            <form id="githubSettingsForm" class="admin-form">
+              <div class="form-group">
+                <label class="form-label" for="ghTokenInput">GitHub Personal Access Token <span class="required">*</span></label>
+                <div class="token-input-wrap">
+                  <input type="password" id="ghTokenInput" class="form-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" required>
+                  <button type="button" class="btn-toggle-vis" id="toggleTokenVisBtn">Show</button>
+                </div>
+                <span class="field-hint">Click <strong>Get Token</strong> above, select the <strong>repo</strong> scope, generate, and paste it here.</span>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="ghOwnerInput">GitHub Username / Owner <span class="required">*</span></label>
+                  <input type="text" id="ghOwnerInput" class="form-input" placeholder="e.g. yourusername" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ghRepoInput">Repository Name <span class="required">*</span></label>
+                  <input type="text" id="ghRepoInput" class="form-input" placeholder="e.g. Newora" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ghBranchInput">Branch</label>
+                  <input type="text" id="ghBranchInput" class="form-input" value="main" placeholder="main">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="saveGithubBtn">Save &amp; Verify Connection</button>
+                <button type="button" class="btn-ghost" id="clearGithubBtn">Clear Saved Token</button>
+              </div>
+              <p class="gh-verify-msg" id="ghVerifyMsg" hidden></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK v13.4.0 & Admin Script (Works on both http/https and file://) -->
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js" defer></script>
+  <script src="./js/firebase-config.js" defer></script>
+  <script src="./js/admin.js" defer></script>
+</body>
+
+</html>

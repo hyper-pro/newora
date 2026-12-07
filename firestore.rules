@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Site-wide storefront settings (e.g., collectionsEnabled toggle)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Collections / Dresses catalog
+    match /collections/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if request.resource == null || (
+        request.resource.data.title is string &&
+        request.resource.data.title.size() > 0 &&
+        request.resource.data.dressCode is string &&
+        request.resource.data.dressCode.size() > 0
+      );
+    }
+  }
+}
